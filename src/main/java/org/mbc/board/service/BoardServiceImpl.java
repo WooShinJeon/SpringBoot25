@@ -107,13 +107,13 @@ public class BoardServiceImpl implements BoardService {
 
         Page<BoardListReplyCountDTO> result = boardRepository.
                 searchWithReplyCount(types, keyword, pageable);
-        
+
         return PageResponseDTO.<BoardListReplyCountDTO>withAll()
                 .pageRequestDTO(pageRequestDTO)
                 .dtoList(result.getContent())
                 .total((int)result.getTotalElements())
                 .build();
-        // 리스트 페이지에 페이징처리, 정렬, 게시판의 리스트, 댓글의 개수가 리턴용!
+        // 리스트 페이지에 페이징처리, 정렬, 게시판의리스트, 댓글의 개수가 리턴됨!
     }
 
 }
